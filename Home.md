@@ -22,16 +22,16 @@ These are the types of data we will support for analyses.
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
 4. A continuous independent variable + two factor variable that has been
    randomized (CRD with factorial treatment structure for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf) 
 5. A continuous independent variable + one factor variable + one factor block
    variable (RCBD for ANOVA)
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
 6. A continuous independent variable + two factor variable + one factor block
    variable (RCBD with factorial treatment structure for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
 7. A continuous independent variable + two factor variables and + one factor
-   plot variable (Split Plot CRD for ANOVA)
-8. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA)
+   plot variable (Split Plot CRD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+8. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
 
 ## Example Code
 
@@ -56,7 +56,7 @@ Each sub-heading here represents a section in the side panel.
 
 The user will select from a drop down the type of experiment design they used:
 
-1. Generic data
+1. Generic data for correlation analysis
 2. Completely Randomized Design (CRD)
 3. Randomized Complete Block Design (RCBD)
 4. Split Plot CRD
@@ -89,7 +89,7 @@ y ~ x
 
 ### ANOVA
 
-The user can select any number of the remaining variables as dependent
+The user can select any number of the remaining variables as independent
 variables. Combinations of variables can be selected for interactions.
 
 This will create a base formula like:
@@ -100,25 +100,24 @@ y ~ x1 + ... + xn + x1*x1 + ... + xn*xn
 
 ### Completely Randomized Design
 
-The user can select any one of the remaining columns in the data set from a
-list. This column should be a factor variable.
+The user can select 1 to 2 variables from the remaining columns for the treatment(s). This column should be a factor variable.
 
 This will create a base formula like:
 
 ```r
-y ~ x
+y ~ x or y ~ x + z or y ~ x + z + x*z
 ```
 
 ### Randomized Complete Block Design
 
-The user can select a variable from the remaining columns for the treatment and
+The user can select 1 to 2 variables from the remaining columns for the treatment(s) and
 select a variable for the block (two drop downs). Both of these should be
 factors.
 
 This will create a base formula like:
 
 ```r
-y ~ x + blk
+y ~ x + blk, or y ~ x + y + blk, or y ~ x + z + x*z + blk
 ```
 
 ### Split Plot CRD
@@ -136,7 +135,7 @@ There are three drop downs for factor variable selection: main plot (A), sub plo
 block (blk).
 
 ```r
-y ~ blk + A + A*blk + Error(A:blk) + B + A*B
+y ~ blk + A + Error(A:blk) + B + A*B
 ```
 
 ## Side Panel Step 5: Variable Types
@@ -173,7 +172,7 @@ or
 log(y) ~ x1 + ... + xn + x1*x1 + ... + xn*xn
 ```
 
-For linear regression we should allow transforming the independent variable:
+For linear regression we should allow transforming the dependent and independent variables:
 
 ```r
 y ~ x^2
@@ -188,7 +187,7 @@ post hoc analyses.
 ## Side Panel Step 8: Run Analysis
 
 The user presses the "Run Analysis" button which then displays the code needed
-to run the analyses and the assumptions tests.
+to run the analyses and the assumptions tests <== or are the assumption tests initiated in Tab #3 (see below)?
 
 The code produced follows this form:
 
@@ -216,8 +215,35 @@ and the code to generate that:
 shapiro.test(A)
 shapiro.test(B)
 library(car)
-leveneTest(y ~ A * B, data=my_data)
+leveneTest(y ~ A * B, data=my_data) <== I don't this this code is correct
+***
 ```
+R example for both Shapiro and Levene's test:
+
+#Inform R that Block and Trt are factors
+data.set$Block<-as.factor(firm.dat$Block)
+data.set$Temp<-as.factor(firm.dat$Trt)
+
+#The ANOVA
+ANOVA.model<-lm(DependentVariable ~ Trt + Block, data.set)
+anova(ANOVA.model)
+
+#TESTING ASSUMPTIONS
+#Generate residual and predicted values
+data.set$resids <- residuals(ANOVA.model)
+data.set$preds <- predict(ANOVA.model)
+data.set$sq_preds <- data.set$preds^2
+
+#Look at a plot of residual vs. predicted values
+plot(resids ~ preds, data = data.set,
+xlab = "Predicted Values", ylab = "Residuals")
+
+#Perform a Shapiro-Wilk test for normality of residuals
+shapiro.test(data.set$resids)
+
+#Perform Levene's Test for homogeneity of variances
+#library(car)
+leveneTest(DependentVariable ~ Trt + Blk, data = data.set, show.table = TRUE)
 
 - [Levene's Test Example](http://www.cookbook-r.com/Statistical_analysis/Homogeneity_of_variance/)
 
@@ -231,16 +257,16 @@ TODO : This needs some help. Not sure if I know exactly what to do here.
 2. For each sig var LSD.test() is run on the variable.
 3. The text output of the $groups attribute is shown, i.e. a table that shows
    whether the factors are significantly different from each other.
-4. Are any plots needed from this?
+4. Are any plots needed from this? Maybe just identify the "letters" for each factor level, determined by LSD.test, so they can be called as labels in a bar graph. The plots will be produced under Tab 5.
 
 # Tab 5: Plots
 
 The plots populate and update when you run the various analyses.
 
 1. Standard plots for a fit.
-2. A bar chart that compares the means and standard errors of the variables.
+2. A bar chart that compares the means and standard errors of the variables. (labeled with the significance letters if possible)
 3. Effects plots.
-4. Interaction plots (if any interactions are present). See page 5 for visual [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
+4. Interaction plots (if any interactions are present). See page 5 for visual of what an interaction plot is [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
 
 ```r
 plot(fit)
