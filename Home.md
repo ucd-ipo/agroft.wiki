@@ -18,7 +18,7 @@ These are the types of data we will support for analyses.
 2. A continuous independent variable + any number of factor variables. (general
    ANOVA, includes t-test) ==> I think this contains all the possibilities below
 3. A continuous independent variable + one factor variable that has been
-   randomized (CRD for ANOVA)
+   randomized (CRD for ANOVA) *Note "randomized" does NOT mean that this is designated as a random variable. It's referring to the DOE.
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
 4. A continuous independent variable + two factor variable that has been
    randomized (CRD with factorial treatment structure for ANOVA)
@@ -26,12 +26,16 @@ These are the types of data we will support for analyses.
 5. A continuous independent variable + one factor variable + one factor block
    variable (RCBD for ANOVA)
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
-6. A continuous independent variable + two factor variable + one factor block
+6. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable + one factor block + one RANDOM factor variable (e.g. location or year) (RCBD for mixed-effects ANOVA)
+   [concept example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
+7. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable + one factor block + two RANDOM factor variable (e.g. location and year) (RCBD for mixed-effects ANOVA)
+ [concept example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
+8. A continuous independent variable + two factor variable + one factor block
    variable (RCBD with factorial treatment structure for ANOVA)
    [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
-7. A continuous independent variable + two factor variables and + one factor
+9. A continuous independent variable + two factor variables and + one factor
    plot variable (Split Plot CRD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
-8. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+10. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
 
 ## Example Code
 
