@@ -1,6 +1,6 @@
 The main headings are tabs on the top bar.
 
-# Load Data
+# Tab 1: Load Data
 
 This tab has a file loader button and a button for selecting sample data.
 
@@ -43,11 +43,11 @@ library(agricolae)  # load "agricolae" package for the sample data
 data("plots")  # plots, corn, cotton, etc
 my_data <- plots
 ```
-# Analysis
+# Tab 2: Analysis
 
 Each sub-heading here represents a section in the side panel.
 
-## Step 1: Experiment Design
+## Side Panel Step 1: Experiment Design
 
 The user will select from a drop down the type of experiment design they used:
 
@@ -57,19 +57,19 @@ The user will select from a drop down the type of experiment design they used:
 4. Split Plot CRD
 5. Split Plot RCBD
 
-## Step 2: Analysis Type
+## Side Panel Step 2: Analysis Type
 
 If #1 is selected in Step 1, the user can select either "linear regression" or
 "ANOVA". If #2-5 is selected in step 1, then ANOVA is automatically selected
 and the user can't change it.
 
-## Step 3: Select the dependent variable
+## Side Panel Step 3: Select the dependent variable
 
 This is the same for all data types. A list of all the variables available in
 the data set are shown and the user selects one. This variable should always be
 continuous.
 
-## Step 4: Select the independent variable(s)
+## Side Panel Step 4: Select the independent variable(s)
 
 ### Linear Regression
 
@@ -134,7 +134,7 @@ block (blk).
 y ~ blk + A + A*blk + Error(A:blk) + B + A*B
 ```
 
-## Variable Types
+## Side Panel Step 5: Variable Types
 
 Each variable that was selected in the previous step will be listed along with
 a radio button allowing for different types: continuous or factor (grouping).
@@ -151,7 +151,7 @@ Both should be continuous so no selections are allowed.
 The dependent variable should be continuous and the independent variables should
 be factors. No selections allowed.
 
-## Transformations
+## Side Panel Step 6: Transformations
 
 This will allow the user to apply transformations to any of the model's
 continuous variables. The variables that were selected will have radio buttons
@@ -174,13 +174,13 @@ For linear regression we should allow transforming the independent variable:
 y ~ x^2
 ```
 
-## Select Alpha
+## Side Panel Step 7: Select Alpha
 
 A text box that lets the user set the alpha value to something other than 0.05.
 The default is 0.05. This will be used in the confidence interval calcs and the
 post hoc analyses.
 
-## Run Analysis
+## Side Panel Step 8: Run Analysis
 
 The user presses the "Run Analysis" button which then displays the code needed
 to run the analyses and the assumptions tests.
@@ -197,7 +197,7 @@ Several things are displayed in the main panel:
 1. The text output of the `anova()` function.
 2. The 95% confidence intervals.
 
-# Test Assumptions
+# Tab 3: Test Assumptions
 
 This tab will have a button to execute functions to test the ANOVA assumptions.
 It will display:
@@ -216,7 +216,7 @@ leveneTest(y ~ A * B, data=my_data)
 
 - [Levene's Test Example](http://www.cookbook-r.com/Statistical_analysis/Homogeneity_of_variance/)
 
-# Post Hoc Analysis
+# Tab 4: Post Hoc Analysis
 
 This will have a button to run post hoc analyses.
 
@@ -228,7 +228,7 @@ TODO : This needs some help. Not sure if I know exactly what to do here.
    whether the factors are significantly different from each other.
 4. Are any plots needed from this?
 
-# Plots
+# Tab 5: Plots
 
 The plots populate and update when you run the various analyses.
 
@@ -249,16 +249,16 @@ for(i in names(ef)){
 }
 lapply(ef, plot)
 ```
-# Downloads
+# Tab 6: Downloads
 
 1. A button to download a pdf report that include R code and graphs.
 2. A button to download an R script that will execute the analyses created by
    the GUI.
 
-# Help
+# Tab 7: Help
 
 Help text for all the functionality.
 
-# About
+# Tab 8: About
 
 Image and link to USAID plus a disclaimer.
