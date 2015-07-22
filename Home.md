@@ -16,17 +16,22 @@ These are the types of data we will support for analyses.
 
 1. A pair of continuous variables. (single variate linear regression)
 2. A continuous independent variable + any number of factor variables. (general
-   ANOVA, includes t-test)
+   ANOVA, includes t-test) ==> I think this contains all the possibilities below
 3. A continuous independent variable + one factor variable that has been
    randomized (CRD for ANOVA)
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
-4. A continuous independent variable + one factor variable + one factor block
+4. A continuous independent variable + two factor variable that has been
+   randomized (CRD with factorial treatment structure for ANOVA)
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
+5. A continuous independent variable + one factor variable + one factor block
    variable (RCBD for ANOVA)
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
-5. A continuous independent variable + two factor variables and + one factor
-   plot variable (Split Plot CRD)
-6. A continuous independent variable + two factor variables + on factor plot
-   variable + one factor block variable (Split Plot RCBD)
+6. A continuous independent variable + two factor variable + one factor block
+   variable (RCBD with factorial treatment structure for ANOVA)
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
+7. A continuous independent variable + two factor variables and + one factor
+   plot variable (Split Plot CRD for ANOVA)
+8. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA)
 
 ## Example Code
 
@@ -235,7 +240,7 @@ The plots populate and update when you run the various analyses.
 1. Standard plots for a fit.
 2. A bar chart that compares the means and standard errors of the variables.
 3. Effects plots.
-4. Interaction plots (if any interactions are present).
+4. Interaction plots (if any interactions are present). See page 5 for visual [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
 
 ```r
 plot(fit)
