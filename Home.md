@@ -224,24 +224,28 @@ Inform R that Block and Trt are factors:
 ```r
 data.set$Block<-as.factor(firm.dat$Block)
 data.set$Temp<-as.factor(firm.dat$Trt)
-***
 ```
 The ANOVA:
-`ANOVA.model<-lm(DependentVariable ~ Trt + Block, data.set)`
-`anova(ANOVA.model)`
-
-TESTING ASSUMPTIONS
-#Generate residual and predicted values
-`data.set$resids <- residuals(ANOVA.model)`
-`data.set$preds <- predict(ANOVA.model)`
-`data.set$sq_preds <- data.set$preds^2`
-
-Look at a plot of residual vs. predicted values
-`plot(resids ~ preds, data = data.set,`
-`xlab = "Predicted Values", ylab = "Residuals")`
-
-Perform a Shapiro-Wilk test for normality of residuals
-`shapiro.test(data.set$resids)`
+```r
+ANOVA.model<-lm(DependentVariable ~ Trt + Block, data.set)
+anova(ANOVA.model)
+```
+TESTING ASSUMPTIONS:
+1. Generate residual and predicted values
+```r
+data.set$resids <- residuals(ANOVA.model)
+data.set$preds <- predict(ANOVA.model)
+data.set$sq_preds <- data.set$preds^2
+```
+2. Look at a plot of residual vs. predicted values
+```r
+plot(resids ~ preds, data = data.set,
+xlab = "Predicted Values", ylab = "Residuals")
+```
+3. Perform a Shapiro-Wilk test for normality of residuals
+```r
+shapiro.test(data.set$resids)
+```
 
 Perform Levene's Test for homogeneity of variances
 library(car)
