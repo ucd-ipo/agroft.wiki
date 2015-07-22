@@ -220,11 +220,13 @@ leveneTest(y ~ A * B, data=my_data) <== I don't this this code is correct
 ```
 R example for both Shapiro and Levene's test:
 
-Inform R that Block and Trt are factors
-`data.set$Block<-as.factor(firm.dat$Block)`
-`data.set$Temp<-as.factor(firm.dat$Trt)`
-
-The ANOVA
+Inform R that Block and Trt are factors:
+```r
+data.set$Block<-as.factor(firm.dat$Block)
+data.set$Temp<-as.factor(firm.dat$Trt)
+***
+```
+The ANOVA:
 `ANOVA.model<-lm(DependentVariable ~ Trt + Block, data.set)`
 `anova(ANOVA.model)`
 
