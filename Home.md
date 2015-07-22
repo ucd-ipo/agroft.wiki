@@ -214,6 +214,8 @@ library(car)
 leveneTest(y ~ A * B, data=my_data)
 ```
 
+- [Levene's Test Example](http://www.cookbook-r.com/Statistical_analysis/Homogeneity_of_variance/)
+
 # Post Hoc Analysis
 
 This will have a button to run post hoc analyses.
