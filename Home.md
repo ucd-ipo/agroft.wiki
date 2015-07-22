@@ -1,26 +1,36 @@
-Load Data
-=========
-- Load any properly formatted csv file or load one of four datasets from agricolae
+# Load Data
+
+- Load any properly formatted csv file or load one of four datasets from
+  agricolae
 - Display the data as a segmented table
 - Only continuous variables and factors are supported.
 - Show the code used to load the data
 
-Types of Data
--------------
+## Types of Data
 
 1. A pair of continuous variables. (single variate linear regression)
-2. A continuous independent variable + any number of factor variables. (general ANOVA, includes t-test)
-3. A continuous independent variable + one factor variable that has been randomized (CRD for ANOVA) [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
-4. A continuous independent variable + one factor variable + one factor block variable (RCBD for ANOVA) [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
-5. A continuous independent variable + two factor variables and + one factor plot variable (Split Plot CRD)
-6. A continuous independent variable + two factor variables + on factor plot variable + one factor block variable (Split Plot RCBD)
+2. A continuous independent variable + any number of factor variables. (general
+   ANOVA, includes t-test)
+3. A continuous independent variable + one factor variable that has been
+   randomized (CRD for ANOVA)
+   [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
+4. A continuous independent variable + one factor variable + one factor block
+   variable (RCBD for ANOVA)
+   [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
+5. A continuous independent variable + two factor variables and + one factor
+   plot variable (Split Plot CRD)
+6. A continuous independent variable + two factor variables + on factor plot
+   variable + one factor block variable (Split Plot RCBD)
 
-Example Code
-------------
+## Example Code
+
 Custom data:
+
 ```r
 my_data <- read.csv('path/to/data.csv')
 ```
+
+Sample data:
 
 ```r
 library(agricolae)  # load "agricolae" package for the sample data
@@ -28,31 +38,216 @@ data("plots")  # plots, corn, cotton, etc
 my_data <- plots
 ```
 
-Analysis
-========
+# Analysis
 
-Step 1: Experiment Design
--------------------------
+## Step 1: Experiment Design
+
 1. Generic data
-2. CRD
-3. RCBD
+2. Completely Randomized Design (CRD)
+3. Randomized Complete Block Design (RCBD)
 4. Split Plot CRD
 5. Split Plot RCBD
 
-Step 2: Analysis Type
-----------------------
+## Step 2: Analysis Type
 
-If #1 is selected in Step 1, the user can select either "linear regression" or "ANOVA". If #2-5 is selected in step 1, then ANOVA is automatically selected and the user can't change it.
+If #1 is selected in Step 1, the user can select either "linear regression" or
+"ANOVA". If #2-5 is selected in step 1, then ANOVA is automatically selected
+and the user can't change it.
 
-Step 3: Select the dependent variable
--------------------------------------
+## Step 3: Select the dependent variable
 
-This is the same for all data types. A list of all the variables available in the data set are shown and the user selects one. This variable should always be continuous.
+This is the same for all data types. A list of all the variables available in
+the data set are shown and the user selects one. This variable should always be
+continuous.
 
-Step 4: Select the independent variable(s)
-------------------------------------------
+## Step 4: Select the independent variable(s)
 
-Linear Regression
+### Linear Regression
 
+The user can select any one of the remaining columns in the data set from a
+list. This column should be a continuous variable.
 
-- Allow transformations for each column to be set (maybe this should happen on the analysis tab)
+This will create a base formula like:
+
+```r
+y ~ x
+```
+
+### ANOVA
+
+The user can select any number of the remaining variables as dependent
+variables. Combinations of variables can be selected for interactions.
+
+This will create a base formula like:
+
+```r
+y ~ x1 + ... + xn + x1*x1 + ... + xn*xn
+```
+
+### Completely Randomized Design
+
+The user can select any one of the remaining columns in the data set from a
+list. This column should be a factor variable.
+
+This will create a base formula like:
+
+```r
+y ~ x
+```
+
+### Randomized Complete Block Design
+
+The user can select a variable from the remaining columns for the treatment and
+select a variable for the block (two drop downs). Both of these should be
+factors.
+
+This will create a base formula like:
+
+```r
+y ~ x + blk
+```
+
+### Split Plot CRD
+
+There are three drop downs for variable selection: main plot (A), sub plot (B),
+and replication (R).
+
+```r
+y ~ A + B + A*B + Error(A:R)
+```
+
+### Split Plot RCBD
+
+There are three drop downs for factor variable selection: main plot (A), sub plot (B),
+block (blk).
+
+```r
+y ~ blk + A + A*blk + Error(A:blk) + B + A*B
+```
+
+## Variable Types
+
+Each variable that was selected in the previous step will be listed along with
+a radio button allowing for different types: continuous or factor (grouping).
+
+Note: This section likely no longer needed because the variable types are
+restricted by the analyses type.
+
+### Linear Regression
+
+Both should be continuous so no selections are allowed.
+
+### ANOVA, CRD, RCBD, Split CRD, Split RCBD
+
+The dependent variable should be continuous and the independent variables should
+be factors. No selections allowed.
+
+## Transformations
+
+This will allow the user to apply transformations to any of the model's
+continuous variables. The variables that were selected will have radio buttons
+or a drop down beside them with options to apply log, sqrt, power. This will
+modify the formula, e.g. for ANOVA:
+
+```r
+y^2 ~ x1 + ... + xn + x1*x1 + ... + xn*xn
+```
+
+or
+
+```r
+log(y) ~ x1 + ... + xn + x1*x1 + ... + xn*xn
+```
+
+For linear regression we should allow transforming the independent variable:
+
+```r
+y ~ x^2
+```
+
+## Select Alpha
+
+A text box that lets the user set the alpha value to something other than 0.05.
+The default is 0.05. This will be used in the confidence interval calcs and the
+post hoc analyses.
+
+## Run Analysis
+
+The user presses the "Run Analysis" button which then displays the code needed
+to run the analyses and the assumptions tests.
+
+The code produced follows this form:
+
+```r
+fit <- aov(formula = y ~ A + B + A * B, data = my_data)
+anova(fit)
+confint(fit, level=0.95)
+```
+Several things are displayed in the main panel:
+
+1. The text output of the `anova()` function.
+2. The 95% confidence intervals.
+
+# Test Assumptions
+
+This tab will have a button to execute functions to test the ANOVA assumptions.
+It will display:
+
+1. The text output of the `shapiro.test()` functions.
+2. The text output of the `leveneTest` function.
+
+and the code to generate that:
+
+```r
+shapiro.test(A)
+shapiro.test(B)
+library(car)
+leveneTest(y ~ A * B, data=my_data)
+```
+
+# Post Hoc Analysis
+
+This will have a button to run post hoc analyses.
+
+TODO : This needs some help. Not sure if I know exactly what to do here.
+
+1. Significant variables are identified.
+2. For each sig var LSD.test() is run on the variable.
+3. The text output of the $groups attribute is shown, i.e. a table that shows
+   whether the factors are significantly different from each other.
+4. Are any plots needed from this?
+
+# Plots
+
+The plots populate and update when you run the various analyses.
+
+1. Standard plots for a fit.
+2. A bar chart that compares the means and standard errors of the variables.
+3. Effects plots.
+4. Interaction plots (if any interactions are present).
+
+```r
+plot(fit)
+
+# bar chart
+# TODO: Add example code.
+
+# effects and interactions
+for(i in names(ef)){
+ ef[[i]] <- effect(i, .fit)
+}
+lapply(ef, plot)
+```
+# Downloads
+
+1. A button to download a pdf report that include R code and graphs.
+2. A button to download an R script that will execute the analyses created by
+   the GUI.
+
+# Help
+
+Help text for all the functionality.
+
+# About
+
+Image and link to USAID plus a disclaimer.
