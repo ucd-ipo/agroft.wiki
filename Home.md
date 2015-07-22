@@ -1,3 +1,5 @@
+The main headings are tabs on the top bar.
+
 # Load Data
 
 - Load any properly formatted csv file or load one of four datasets from
@@ -39,6 +41,8 @@ my_data <- plots
 ```
 
 # Analysis
+
+Each sub-heading here represents a section in the side panel.
 
 ## Step 1: Experiment Design
 
