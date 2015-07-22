@@ -2,6 +2,8 @@ The main headings are tabs on the top bar.
 
 # Load Data
 
+This tab has a file loader button and a button for selecting sample data.
+
 - Load any properly formatted csv file or load one of four datasets from
   agricolae
 - Display the data as a segmented table
@@ -9,6 +11,8 @@ The main headings are tabs on the top bar.
 - Show the code used to load the data
 
 ## Types of Data
+
+These are the types of data we will support for analyses.
 
 1. A pair of continuous variables. (single variate linear regression)
 2. A continuous independent variable + any number of factor variables. (general
@@ -39,12 +43,13 @@ library(agricolae)  # load "agricolae" package for the sample data
 data("plots")  # plots, corn, cotton, etc
 my_data <- plots
 ```
-
 # Analysis
 
 Each sub-heading here represents a section in the side panel.
 
 ## Step 1: Experiment Design
+
+The user will select from a drop down the type of experiment design they used:
 
 1. Generic data
 2. Completely Randomized Design (CRD)
