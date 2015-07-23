@@ -15,27 +15,33 @@ This tab has a file loader button and a button for selecting sample data.
 These are the types of data we will support for analyses.
 
 1. A pair of continuous variables. (single variate linear regression)
-2. A continuous independent variable + any number of factor variables. (general
-   ANOVA, includes t-test) ==> I think this contains all the possibilities below
-3. A continuous independent variable + one factor variable that has been
-   randomized (CRD for ANOVA) **Note "randomized" does NOT mean that this is designated as a random variable. It's referring to the DOE.**
+2. A continuous independent variable + one factor variable that has been
+   randomized (CRD for ANOVA) **Note "randomized" does NOT mean that this is
+   designated as a random variable. It's referring to the DOE.**
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
-4. A continuous independent variable + two factor variable that has been
+3. A continuous independent variable + two factor variable that has been
    randomized (CRD with factorial treatment structure for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf) 
-5. A continuous independent variable + one factor variable + one factor block
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
+4. A continuous independent variable + one factor variable + one factor block
    variable (RCBD for ANOVA)
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
-6. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable + one factor block + one RANDOM factor variable (e.g. location or year) (RCBD for mixed-effects ANOVA)
-   [concept example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
-7. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable + one factor block + two RANDOM factor variable (e.g. location and year) (RCBD for mixed-effects ANOVA)
- [concept example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
-8. A continuous independent variable + two factor variable + one factor block
+5. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
+   + one factor block + one RANDOM factor variable (e.g. location or year)
+   (RCBD for mixed-effects ANOVA) [concept
+   example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
+6. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
+   + one factor block + two RANDOM factor variable (e.g. location and year)
+   (RCBD for mixed-effects ANOVA) [concept
+   example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
+7. A continuous independent variable + two factor variable + one factor block
    variable (RCBD with factorial treatment structure for ANOVA)
    [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
-9. A continuous independent variable + two factor variables and + one factor
-   plot variable (Split Plot CRD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
-10. A continuous independent variable + two factor variables + one factor block variable (Split Plot RCBD for ANOVA) [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+8. A continuous independent variable + two factor variables and + one factor
+   plot variable (Split Plot CRD for ANOVA)
+   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+9. A continuous independent variable + two factor variables + one factor block
+   variable (Split Plot RCBD for ANOVA)
+   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
 
 ## Example Code
 
@@ -63,20 +69,21 @@ The user will select from a drop down the type of experiment design they used:
 1. Generic data for correlation analysis
 2. Completely Randomized Design (CRD)
 3. Randomized Complete Block Design (RCBD)
-4. Split Plot CRD
-5. Split Plot RCBD
+4. Randomized Complete Block Design (RCBD) Mixed Effect
+5. Split Plot CRD
+6. Split Plot RCBD
 
 ## Side Panel Step 2: Analysis Type
 
-If #1 is selected in Step 1, the user can select either "linear regression" or
-"ANOVA". If #2-5 is selected in step 1, then ANOVA is automatically selected
-and the user can't change it.
+If #1 is selected in Step 1 this is set to "linear regression". If 2, 3, 5, 6
+is selected in step 1 then ANOVA is automatically selected. If 4 is selected
+then this will be done used a mixed effect model like `lme` or something.
 
 ## Side Panel Step 3: Select the dependent variable
 
-This is the same for all data types. A list of all the variables available in
-the data set are shown and the user selects one. This variable should always be
-continuous.
+This is the same for all data types, i.e. the user selects a single indpendent
+variable. A list of all the variables available in the data set are shown and
+the user selects one. This variable should always be continuous.
 
 ## Side Panel Step 4: Select the independent variable(s)
 
@@ -91,55 +98,81 @@ This will create a base formula like:
 y ~ x
 ```
 
-### ANOVA
-
-The user can select any number of the remaining variables as independent
-variables. Combinations of variables can be selected for interactions.
-
-This will create a base formula like:
-
-```r
-y ~ x1 + ... + xn + x1*x1 + ... + xn*xn
-```
-
 ### Completely Randomized Design
 
-The user can select 1 to 2 variables from the remaining columns for the treatment(s). This column should be a factor variable.
+The user can select 1 or 2 variables from the remaining columns for the
+treatment(s). These should be a factors. They can also select an interaction if
+the there are two variables.
 
-This will create a base formula like:
+This will create a base formulas like:
 
 ```r
-y ~ x or y ~ x + z or y ~ x + z + x*z
+y ~ x
+```
+or
+```r
+y ~ x + z
+```
+or
+```r
+y ~ x + z + x:z
 ```
 
 ### Randomized Complete Block Design
 
-The user can select 1 to 2 variables from the remaining columns for the treatment(s) and
-select a variable for the block (two drop downs). Both of these should be
-factors.
+The user can select 1 or 2 variables from the remaining columns for the
+treatment(s) and select a variable for the block. All these should be factors.
+In addition, the user can add an interaction term if two variables are
+selected.
 
 This will create a base formula like:
 
 ```r
-y ~ x + blk, or y ~ x + y + blk, or y ~ x + z + x*z + blk
+y ~ x + blk
+```
+or
+```r
+y ~ x + z + blk
+```
+or
+```r
+y ~ x + z + x:z + blk
+```
+
+### Single Random Variable Mixed Effect Model
+
+The user selects a continous independent variable, a fixed factor variable, and
+a random factor variable.
+
+```r
+y ~ x + z + (1|w)
+```
+
+### Double Random Variable Mixed Effect Model
+
+The user selects a continous independent variable, a fixed factor variable, one
+factor block and two random factor variables.
+
+```r
+y ~ x + z + blk + (1|w) + (1|v)
 ```
 
 ### Split Plot CRD
 
 There are three drop downs for variable selection: main plot (A), sub plot (B),
-and replication (R).
+and replication (R). Which produce this formula:
 
 ```r
-y ~ A + B + A*B + Error(A:R)
+y ~ A + B + A:B + Error(A:R)
 ```
 
 ### Split Plot RCBD
 
-There are three drop downs for factor variable selection: main plot (A), sub plot (B),
-block (blk).
+There are three drop downs for factor variable selection: main plot (A), sub
+plot (B), block (blk).
 
 ```r
-y ~ blk + A + Error(A:blk) + B + A*B
+y ~ A + B + + A:B + blk + Error(A:blk)
 ```
 
 ## Side Panel Step 5: Variable Types
@@ -147,8 +180,8 @@ y ~ blk + A + Error(A:blk) + B + A*B
 Each variable that was selected in the previous step will be listed along with
 a radio button allowing for different types: continuous or factor (grouping).
 
-Note: This section likely no longer needed because the variable types are
-restricted by the analyses type.
+**Note: This section likely no longer needed because the variable types are
+restricted by the analyses type.**
 
 ### Linear Regression
 
@@ -204,16 +237,8 @@ Several things are displayed in the main panel:
 
 1. The text output of the `anova()` function.
 2. The 95% confidence intervals.
-
-# Tab 3: Test Assumptions
-
-This tab will have a button to execute functions to test the ANOVA assumptions.
-It will display:
-
-1. The text output of the `shapiro.test()` functions.
-2. The text output of the `leveneTest` function.
-
-and the code to generate that:
+3. The text output of the `shapiro.test()` functions.
+4. The text output of the `leveneTest` function.
 
 ```r
 shapiro.test(A)
@@ -267,7 +292,9 @@ TODO : This needs some help. Not sure if I know exactly what to do here.
 2. For each sig var LSD.test() is run on the variable.
 3. The text output of the $groups attribute is shown, i.e. a table that shows
    whether the factors are significantly different from each other.
-4. Are any plots needed from this? Maybe just identify the "letters" for each factor level, determined by LSD.test, so they can be called as labels in a bar graph. The plots will be produced under Tab 5.
+4. Are any plots needed from this? Maybe just identify the "letters" for each
+   factor level, determined by LSD.test, so they can be called as labels in a
+   bar graph. The plots will be produced under Tab 5.
 
 # Tab 5: Plots
 
