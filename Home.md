@@ -18,7 +18,7 @@ These are the types of data we will support for analyses.
 2. A continuous independent variable + any number of factor variables. (general
    ANOVA, includes t-test) ==> I think this contains all the possibilities below
 3. A continuous independent variable + one factor variable that has been
-   randomized (CRD for ANOVA) *Note "randomized" does NOT mean that this is designated as a random variable. It's referring to the DOE.
+   randomized (CRD for ANOVA) **Note "randomized" does NOT mean that this is designated as a random variable. It's referring to the DOE.**
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
 4. A continuous independent variable + two factor variable that has been
    randomized (CRD with factorial treatment structure for ANOVA)
