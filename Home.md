@@ -288,6 +288,8 @@ This will have a button to run post hoc analyses.
 
 TODO : This needs some help. Not sure if I know exactly what to do here.
 
+We could let the user be in charge of choosing the factors to run `LSD.test()` on and not have any checking. This would be the easiest to implement.
+
 1. Significant variables are identified.
 2. For each sig var LSD.test() is run on the variable.
 3. The text output of the $groups attribute is shown, i.e. a table that shows
