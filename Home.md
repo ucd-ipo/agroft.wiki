@@ -8,40 +8,43 @@ This tab has a file loader button and a button for selecting sample data.
   agricolae.
 - Display the data as a segmented table.
 - Only continuous variables and factors are supported.
+- Data with missing values is not supported.
 - Show the code used to load the data.
 
 ## Types of Data
 
 These are the types of data we will support for analyses.
 
-1. A pair of continuous variables. (single variate linear regression)
-2. A continuous independent variable + one factor variable that has been
-   randomized (CRD for ANOVA) **Note "randomized" does NOT mean that this is
-   designated as a random variable. It's referring to the DOE.**
+1. A continuous independent variable and a continous dependent variable.
+   (single variate linear regression)
+2. A continuous independent variable + one dependent factor variable from a
+   completely randomized experiment design (CRD).
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/completely-randomized-design)
-3. A continuous independent variable + two factor variable that has been
-   randomized (CRD with factorial treatment structure for ANOVA)
+3. A continuous independent variable + two dependent factor variables from a
+   completely randomized experiment design (CRD).
    [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
-4. A continuous independent variable + one factor variable + one factor block
-   variable (RCBD for ANOVA)
+4. A continuous independent variable + one dependent "treatment" factor
+   variable + one dependent factor block variable from a randomized complete
+   block design (RCBD).
    [example](http://www.r-tutor.com/elementary-statistics/analysis-variance/randomized-block-design)
-5. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
-   + one factor block + one RANDOM factor variable (e.g. location or year)
-   (RCBD for mixed-effects ANOVA) [concept
+5. A continuous independent variable + two dependent "treatment" factor
+   variables + one dependent factor block variable from a randomized complete
+   block design (RCBD).
+   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
+6. A continuous independent variable + two "treatment" factor variables + one
+   plot rep factor variable from a split plot completely randomized design.
+   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+7. A continuous independent variable + two "treatment" factor variables + one
+   block factor variable from a split plot randomized complete block design.
+   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
+8. (MIXED EFFECT MODEL) A continuous independent variable + one dependent
+   factor variable + one factor block + one RANDOM factor variable (e.g.
+   location or year) (RCBD for mixed-effects ANOVA) [concept
    example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
-6. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
+9. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
    + one factor block + two RANDOM factor variable (e.g. location and year)
    (RCBD for mixed-effects ANOVA) [concept
    example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
-7. A continuous independent variable + two factor variable + one factor block
-   variable (RCBD with factorial treatment structure for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13_reading.pdf)
-8. A continuous independent variable + two factor variables and + one factor
-   plot variable (Split Plot CRD for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
-9. A continuous independent variable + two factor variables + one factor block
-   variable (Split Plot RCBD for ANOVA)
-   [example](http://www.unh.edu/halelab/BIOL933/labs/lab9.pdf)
 
 ## Example Code
 
@@ -55,7 +58,7 @@ Sample data:
 
 ```r
 library(agricolae)  # load "agricolae" package for the sample data
-data("plots")  # plots, corn, cotton, etc
+data("plots")  # either plots, corn, cotton, etc
 my_data <- plots
 ```
 # Tab 2: Analysis
