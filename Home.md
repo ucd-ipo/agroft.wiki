@@ -192,7 +192,7 @@ This will create a base formula like:
 Y ~ X + Z + X:Z + BLK + (1|V/W/BLK)
 ```
 
-**TODO : Maker sure this formula is correct.**
+**TODO : Make sure this formula is correct.**
 
 ## Side Panel Step 4: Transformations
 
