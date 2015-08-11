@@ -239,8 +239,8 @@ mean.data <- aggregate(Y ~ A, data = my.data, function(x)
 # For two independent variables.
 mean.data <- aggregate(Y ~ A + B, data = my.data, function(x)
                        c(logmean=log10(mean(x)), logvar=log10(var(x))))
-power.model <- lm(logvar ~ logmean, data = as.data.frame(mean.data$Y))
-power <- 1 - summary(power.model)$coefficients[2, 1] / 2
+power.fit <- lm(logvar ~ logmean, data = as.data.frame(mean.data$Y))
+power <- 1 - summary(power.fit)$coefficients[2, 1] / 2
 my.data$Y.pow <- my.data$Y^power
 ```
 
@@ -261,11 +261,11 @@ The code produced follows this form:
 
 ```r
 fit <- lm(formula = Y ~ X, data = my.data)
-summary(model)
+summary(fit)
 shapiro.test(residuals(fit))
 plot(fit, c(1, 2))
 plot(formula = Y ~ X, data = my.data)
-abline(model)
+abline(fit)
 ```
 
 ### CRD1
@@ -309,10 +309,10 @@ shapiro.test(residuals(fit))
 library('car')
 leveneTest(Y ~ X, data = my.data)
 leveneTest(Y ~ Z, data = my.data)
-my.data$YP.SQ <- predict(model)^2
-tukey.one.df.model <- lm(formula = Y ~ X + Z + X:Z + YP.SQ,
+my.data$YP.SQ <- predict(fit)^2
+tukey.one.df.fit <- lm(formula = Y ~ X + Z + X:Z + YP.SQ,
                          data = my.data)
-summary(tukey.one.df.model)
+summary(tukey.one.df.fit)
 library('HH')
 intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
@@ -360,10 +360,10 @@ shapiro.test(residuals(fit))
 library('car')
 leveneTest(Y ~ X, data = my.data)
 leveneTest(Y ~ Z, data = my.data)
-my.data$YP.SQ <- predict(model)^2
-tukey.one.df.model <- lm(formula = Y ~ BLK + X + Z + X:Z + YP.SQ,
+my.data$YP.SQ <- predict(fit)^2
+tukey.one.df.fit <- lm(formula = Y ~ BLK + X + Z + X:Z + YP.SQ,
                          data = my.data)
-summary(tukey.one.df.model)
+summary(tukey.one.df.fit)
 library('HH')
 intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
