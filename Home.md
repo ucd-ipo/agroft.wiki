@@ -430,24 +430,77 @@ intxplot(Y ~ B, groups = A, data = my.data, se = TRUE,
 
 # Tab 3: Post Hoc Analysis
 
-This will have a button to run post hoc analyses.
+The post hoc analyses allows the user to run Least Significant Difference tests
+on any significant dependent variables to determine if the levels are
+significant with respect to each other. Whether or not LSD tests are run for
+different variables or different interactions of variables depends on these
+things:
 
-TODO : This needs some help. Not sure if I know exactly what to do here.
+1. If there are one or two indpendent variables.
+2. If there are two variables, whether the interaction is significant.
+3. If all or some of the independent variables are significant.
+4. If it is a split plot design or not.
 
-We could let the user be in charge of choosing the factors to run `LSD.test()`
-on and not have any checking. This would be the easiest to implement.
+This psuedo-code shows what needs to happen to decide how to run the LSD tests:
 
-1. Significant variables are identified.
-2. For each sig var LSD.test() is run on the variable.
-3. The text output of the $groups attribute is shown, i.e. a table that shows
-   whether the factors are significantly different from each other.
-4. Are any plots needed from this? Maybe just identify the "letters" for each
-   factor level, determined by LSD.test, so they can be called as labels in a
-   bar graph. The plots will be produced under Tab 5.
+```
+if LR
+  do not run LSD test
+  do not make LSD car chart
+else if CRD1 or RCBD1
+  if independent variable is significant
+    run LSD test
+    make LSD bar chart
+  else
+    do not run LSD test
+    do not make LSD car chart
+else if CRD2 or RCBD2
+  if interaction is significant
+    if all independent variables are significant
+      run single LSD test with both variables
+      make single LSD bar chart
+    else one independent variable is significant
+      run LSD test on the single significant variable
+      make single LSD bar chart
+    else
+      do not run LSD test
+      do not make LSD car chart
+  else interaction is not significant
+      TODO : What happens here?
+else if SPCRD2 or SPRCBD2
+  if interaction is significant
+    if mainplot is significant
+      LSD of main plot
+    else if subplot is significant
+      LSD of subplot
+    else
+      do not do LSD
+  else interaction is not significant
+    for level in main plot
+      if subplot treatment is significant
+        LSD of subset of data
+      else
+        do not do LSD
+    for level in split plot
+      if mainplot treatment is significant
+        LSD of subset of data
+      else
+        do not do LSD
+    TODO : Compare between subplot levels across  main plot levels
+else if RCBDM1 or RCBDM2
+  TODO : TBD
+```
+
+**NOTE : We could force the user to make these decisions instead of the app.
+This would mean that th euser selects either specific variables to run LSD on
+or pairs of variables.**
+
+For any LSD results a bar graph should be created showing the results
+graphically.
 
 # Tab 4: Downloads
 
-1. A button to download a pdf report that include R code and graphs.
+1. A button to download a pdf report that includes R code and graphs.
 2. A button to download an R script that will execute the analyses created by
    the GUI.
 
