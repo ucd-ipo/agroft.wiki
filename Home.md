@@ -41,9 +41,9 @@ These are the types of data we will support for analyses:
    factor variable + one factor block + one RANDOM factor variable (e.g.
    location or year) (RCBD for mixed-effects ANOVA) [concept
    example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
-9. (MIXED EFFECT MODEL) A continuous independent variable + one factor variable
-   + one factor block + two RANDOM factor variable (e.g. location and year)
-   (RCBD for mixed-effects ANOVA) [concept
+9. (MIXED EFFECT MODEL) A continuous independent variable + one dependent
+   factor variable + one factor block + two RANDOM factor variable (e.g.
+   location and year) (RCBD for mixed-effects ANOVA) [concept
    example](http://www.unh.edu/halelab/BIOL933/lectures/lect_15.pdf)
 
 ## Example Code
@@ -436,12 +436,12 @@ significant with respect to each other. Whether or not LSD tests are run for
 different variables or different interactions of variables depends on these
 things:
 
-1. If there are one or two indpendent variables.
+1. If there are one or two independent variables.
 2. If there are two variables, whether the interaction is significant.
 3. If all or some of the independent variables are significant.
 4. If it is a split plot design or not.
 
-This psuedo-code shows what needs to happen to decide how to run the LSD tests:
+This pseudo-code shows what needs to happen to decide how to run the LSD tests:
 
 ```
 if LR
