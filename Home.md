@@ -275,7 +275,7 @@ variable.
 
 The code produced follows this form:
 
-``r
+```r
 fit <- aov(formula = Y ~ X, data = my.data)
 summary(fit)
 boxplot(Y ~ X, data = my.data, main = "Effect of X on Y",
