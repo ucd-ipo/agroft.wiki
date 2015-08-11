@@ -189,8 +189,10 @@ effect. All should be factors (they will be coerced into factors if not).
 This will create a base formula like:
 
 ```r
-Y ~ X + Z + X:Z + BLK + (1|W/BLK) + (1|V/BLK)
+Y ~ X + Z + X:Z + BLK + (1|V/W/BLK)
 ```
+
+**TODO : Maker sure this formula is correct.**
 
 ## Side Panel Step 4: Transformations
 
@@ -392,6 +394,39 @@ intxplot(Y ~ A, groups = B, data = my.data, se = TRUE,
 intxplot(Y ~ B, groups = A, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
 ```
+
+### SPRCBD2
+
+A three-way ANOVA is fit to the RCBD data and three assumptions tests are run
+(Shapiro-Wilk, Levene, Tukey). The ANOVA table is shown for the fit and six
+plots are produced: fitted vs residuals, Q-Q, box plots showing the effect of
+the levels on the dependent variables, and two interaction plots.
+
+```r
+fit <- aov(formula = BLK + A + B + A:B + Error(A:BLK), data = my.data)
+summary(fit)
+fit.no.error <- aov(formula = BLK + A + B + A:B, data = my.data)
+plot(fit.no.error, which = c(1, 2))
+library('car')
+leveneTest(Y ~ A, data = my.data)
+leveneTest(Y ~ B, data = my.data)
+my.data$YP.SQ <- predict(fit.no.error)^2
+tukey.one.df.fit <- lm(formula = BLK + A + B + A:B + YP.SQ, data = my.data)
+summary(tukey.one.df.fit)
+library('HH')
+intxplot(Y ~ A, groups = B, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+intxplot(Y ~ B, groups = A, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+```
+
+### RCBDM1
+
+**TODO : Waiting on the complete example.**
+
+### RCBDM2
+
+**TODO : Waiting on the complete example.**
 
 # Tab 3: Post Hoc Analysis
 
