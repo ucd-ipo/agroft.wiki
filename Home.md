@@ -13,9 +13,9 @@ This tab has a file loader button and a button for selecting sample data.
 
 ## Types of Data
 
-These are the types of data we will support for analyses.
+These are the types of data we will support for analyses:
 
-1. A continuous independent variable and a continous dependent variable.
+1. A continuous independent variable and a continuous dependent variable.
    (single variate linear regression)
 2. A continuous independent variable + one dependent factor variable from a
    completely randomized experiment design (CRD).
@@ -69,229 +69,210 @@ Each sub-heading here represents a section in the side panel.
 
 The user will select from a drop down the type of experiment design they used:
 
-1. Generic data for correlation analysis
-2. Completely Randomized Design (CRD)
-3. Randomized Complete Block Design (RCBD)
-4. Randomized Complete Block Design (RCBD) Mixed Effect
-5. Split Plot CRD
-6. Split Plot RCBD
+1. Continuous variables (Linear Regression, `LR`)
+2. One Treatment Completely Randomized Design (`CRD1`)
+3. Two Treatment Completely Randomized Design (`CRD2`)
+4. One Treatment Randomized Complete Block Design (`RCBD1`)
+5. Two Treatment Randomized Complete Block Design (`RCBD2`)
+6. Two Treatment Split Plot Completely Randomized Design (`SPCRD2`)
+7. Two Treatment Split Plot Randomized Complete Block Design (`SPRCBD2`)
+8. One Treatment Randomized Complete Block Design with One Random Effect (`RCBDM1`)
+9. One Treatment Randomized Complete Block Design with Two Random Effects (`RCBDM2`)
 
-## Side Panel Step 2: Analysis Type
+## Side Panel Step 2: Select the dependent variable
 
-If #1 is selected in Step 1 this is set to "linear regression". If 2, 3, 5, 6
-is selected in step 1 then ANOVA is automatically selected. If 4 is selected
-then this will be done used a mixed effect model like `lme` or something.
+This is the same for all data types, i.e. the user selects a single dependent
+variable. A list of all the variables available in `my.data` are shown and the
+user selects one. This variable should always be continuous but there will be
+not check that it is, the correct choice is up to the user.
 
-## Side Panel Step 3: Select the dependent variable
+## Side Panel Step 3: Select the independent variable(s)
 
-This is the same for all data types, i.e. the user selects a single indpendent
-variable. A list of all the variables available in the data set are shown and
-the user selects one. This variable should always be continuous.
-
-## Side Panel Step 4: Select the independent variable(s)
-
-### Linear Regression
+### LR
 
 The user can select any one of the remaining columns in the data set from a
-list. This column should be a continuous variable.
+list. This column should be a continuous variable and there is no check for
+this.
 
 This will create a base formula like:
 
 ```r
-y ~ x
+Y ~ X
 ```
 
-### Completely Randomized Design
+### CRD1
 
-The user can select 1 or 2 variables from the remaining columns for the
-treatment(s). These should be a factors. They can also select an interaction if
-the there are two variables.
-
-This will create a base formulas like:
-
-```r
-y ~ x
-```
-or
-```r
-y ~ x + z
-```
-or
-```r
-y ~ x + z + x:z
-```
-
-### Randomized Complete Block Design
-
-The user can select 1 or 2 variables from the remaining columns for the
-treatment(s) and select a variable for the block. All these should be factors.
-In addition, the user can add an interaction term if two variables are
-selected.
+The user can select one variable from the remaining columns for the treatment.
+This should be a factor (it will be coerced into one).
 
 This will create a base formula like:
 
 ```r
-y ~ x + blk
+Y ~ X
 ```
+
+### CRD2
+
+The user can select two variable from the remaining columns for the treatment.
+These should both be factors (they will be coerced into factors).
+
+This will create a base formula like:
+
+```r
+Y ~ X + Z + X:Z
+```
+
+### RCBD1
+
+The user can select one variable from the remaining columns for the treatment
+and select one variable for the block. Both should be factors (they will be
+coerced into factors if not).
+
+This will create a base formula like:
+
+```r
+Y ~ X + BLK
+```
+
+### RCBD2
+
+The user can select two variables from the remaining columns for the treatments
+and select one variable for the block. All should be factors (they will be
+coerced into factors if not).
+
+This will create a base formula like:
+
+```r
+Y ~ X + Z + X:Z + BLK
+```
+
+### SPCRD2
+
+There are three drop downs for variable selection: main plot treatment (A), sub
+plot treatment (B), and replication (R). Each of these variables will be
+coerced into factors.
+
+This will create a base formula like:
+
+```r
+Y ~ A + B + A:B + Error(A:R)
+```
+
+### SPRCBD2
+
+There are three drop downs for factor variable selection: main plot treatment
+(X), sub plot treatment (Z), block (BLK). Each of these variables will be
+coerced into factors.
+
+This will create a base formula like:
+
+```r
+Y ~ X + Z + X:Z + BLK + Error(X:BLK)
+```
+
+### RCBDM1
+
+The user can select one variable from the remaining columns for the treatment,
+select one variable for the block and one variable as a random effect. All
+should be factors (they will be coerced into factors if not).
+
+```r
+Y ~ X + Z + (1|W/BLK)
+```
+
+### RCBDM2
+
+The user can select two variables from the remaining columns for the
+treatments, select one variable for the block and one variable as a random
+effect. All should be factors (they will be coerced into factors if not).
+
+This will create a base formula like:
+
+```r
+Y ~ X + Z + X:Z + BLK + (1|W/BLK) + (1|V/BLK)
+```
+
+## Side Panel Step 4: Transformations
+
+This will allow the user to apply transformations to the dependent variable in
+the model. There will be a drop down to select between None, log10, sqrt, and
+power. This will effectively add a new column to `my.data` with one of the
+three transformations and adjust the formula's used in the analysis to:
+
+```r
+y.pow ~ ...
+```
+
 or
-```r
-y ~ x + z + blk
-```
-or
-```r
-y ~ x + z + x:z + blk
-```
-
-### Single Random Variable Mixed Effect Model
-
-The user selects a continous independent variable, a fixed factor variable, and
-a random factor variable.
 
 ```r
-y ~ x + z + (1|w)
-```
-
-### Double Random Variable Mixed Effect Model
-
-The user selects a continous independent variable, a fixed factor variable, one
-factor block and two random factor variables.
-
-```r
-y ~ x + z + blk + (1|w) + (1|v)
-```
-
-### Split Plot CRD
-
-There are three drop downs for variable selection: main plot (A), sub plot (B),
-and replication (R). Which produce this formula:
-
-```r
-y ~ A + B + A:B + Error(A:R)
-```
-
-### Split Plot RCBD
-
-There are three drop downs for factor variable selection: main plot (A), sub
-plot (B), block (blk).
-
-```r
-y ~ A + B + + A:B + blk + Error(A:blk)
-```
-
-## Side Panel Step 5: Variable Types
-
-Each variable that was selected in the previous step will be listed along with
-a radio button allowing for different types: continuous or factor (grouping).
-
-**Note: This section likely no longer needed because the variable types are
-restricted by the analyses type.**
-
-### Linear Regression
-
-Both should be continuous so no selections are allowed.
-
-### ANOVA, CRD, RCBD, Split CRD, Split RCBD
-
-The dependent variable should be continuous and the independent variables should
-be factors. No selections allowed.
-
-## Side Panel Step 6: Transformations
-
-This will allow the user to apply transformations to any of the model's
-continuous variables. The variables that were selected will have radio buttons
-or a drop down beside them with options to apply log, sqrt, power. This will
-modify the formula, e.g. for ANOVA:
-
-```r
-y^2 ~ x1 + ... + xn + x1*x1 + ... + xn*xn
+y.log10 ~ ...
 ```
 
 or
 
 ```r
-log(y) ~ x1 + ... + xn + x1*x1 + ... + xn*xn
+y.sqrt ~ ...
 ```
 
-For linear regression we should allow transforming the dependent and independent variables:
+For sqrt and log the transformation is simply:
 
 ```r
-y ~ x^2
+my.data$y.log10 <- log10(my.data$y)
 ```
 
-## Side Panel Step 7: Select Alpha
+and:
 
-A text box that lets the user set the alpha value to something other than 0.05.
-The default is 0.05. This will be used in the confidence interval calcs and the
-post hoc analyses.
+```r
+my.data$y.sqrt <- sqrt(my.data$y)
+```
 
-## Side Panel Step 8: Run Analysis
+For the power transformation, an exponent is automatically computed with the
+following code:
+
+```r
+# For one independent variable.
+mean.data <- aggregate(Y ~ A, data = my.data, function(x)
+                       c(logmean=log10(mean(x)), logvar=log10(var(x))))
+# For two independent variables.
+mean.data <- aggregate(Y ~ A + B, data = my.data, function(x)
+                       c(logmean=log10(mean(x)), logvar=log10(var(x))))
+power.model <- lm(logvar ~ logmean, data = as.data.frame(mean.data$Y))
+power <- 1 - summary(power.model)$coefficients[2, 1] / 2
+my.data$Y.pow <- my.data$Y^power
+```
+
+## Side Panel Step 5: Run Analysis
 
 The user presses the "Run Analysis" button which then displays the code needed
-to run the analyses and the assumptions tests <== or are the assumption tests initiated in Tab #3 (see below)?
+to run the analyses and the assumptions tests. The results from running the
+analyses code will be displayed in the main window, i.e. text results
+interspersed with graphs.
+
+### LR
+
+The linear regression will find the model fit, show the fit summary, show the
+results of the Shapiro-Wilks test, and make three plots: fitted vs residuals,
+Q-Q, and scatter plot with best fit line.
 
 The code produced follows this form:
 
 ```r
-fit <- aov(formula = y ~ A + B + A * B, data = my_data)
-anova(fit)
-confint(fit, level=0.95)
+fit <- lm(formula = Y ~ X, data = my.data)
+summary(model)
+shapiro.test(residuals(fit))
+plot(fit, c(1, 2))
+plot(formula = Y ~ X, data = my.data)
+abline(model)
 ```
-Several things are displayed in the main panel:
-
-1. The text output of the `anova()` function.
-2. The 95% confidence intervals.
-3. The text output of the `shapiro.test()` functions.
-4. The text output of the `leveneTest` function.
-
-```r
-shapiro.test(A)
-shapiro.test(B)
-library(car)
-leveneTest(y ~ A * B, data=my_data) <== I don't this this code is correct
-***
-```
-R example for both Shapiro and Levene's test:
-
-Inform R that Block and Trt are factors:
-```r
-data.set$Block<-as.factor(firm.dat$Block)
-data.set$Temp<-as.factor(firm.dat$Trt)
-```
-The ANOVA:
-```r
-ANOVA.model<-lm(DependentVariable ~ Trt + Block, data.set)
-anova(ANOVA.model)
-```
-TESTING ASSUMPTIONS:
-1. Generate residual and predicted values
-```r
-data.set$resids <- residuals(ANOVA.model)
-data.set$preds <- predict(ANOVA.model)
-data.set$sq_preds <- data.set$preds^2
-```
-2. Look at a plot of residual vs. predicted values
-```r
-plot(resids ~ preds, data = data.set,
-xlab = "Predicted Values", ylab = "Residuals")
-```
-3. Perform a Shapiro-Wilk test for normality of residuals
-```r
-shapiro.test(data.set$resids)
-```
-
-Perform Levene's Test for homogeneity of variances
-library(car)
-`leveneTest(DependentVariable ~ Trt + Blk, data.set, show.table = TRUE)`
-
-- [Levene's Test Example](http://www.cookbook-r.com/Statistical_analysis/Homogeneity_of_variance/)
-
-# Tab 4: Post Hoc Analysis
+# Tab 3: Post Hoc Analysis
 
 This will have a button to run post hoc analyses.
 
 TODO : This needs some help. Not sure if I know exactly what to do here.
 
-We could let the user be in charge of choosing the factors to run `LSD.test()` on and not have any checking. This would be the easiest to implement.
+We could let the user be in charge of choosing the factors to run `LSD.test()`
+on and not have any checking. This would be the easiest to implement.
 
 1. Significant variables are identified.
 2. For each sig var LSD.test() is run on the variable.
@@ -301,37 +282,16 @@ We could let the user be in charge of choosing the factors to run `LSD.test()` o
    factor level, determined by LSD.test, so they can be called as labels in a
    bar graph. The plots will be produced under Tab 5.
 
-# Tab 5: Plots
-
-The plots populate and update when you run the various analyses.
-
-1. Standard plots for a fit.
-2. A bar chart that compares the means and standard errors of the variables. (labeled with the significance letters if possible)
-3. Effects plots.
-4. Interaction plots (if any interactions are present). See page 5 for visual of what an interaction plot is [example](http://www.unh.edu/halelab/BIOL933/lectures/lect_13.pdf)
-
-```r
-plot(fit)
-
-# bar chart
-# TODO: Add example code.
-
-# effects and interactions
-for(i in names(ef)){
- ef[[i]] <- effect(i, .fit)
-}
-lapply(ef, plot)
-```
-# Tab 6: Downloads
+# Tab 4: Downloads
 
 1. A button to download a pdf report that include R code and graphs.
 2. A button to download an R script that will execute the analyses created by
    the GUI.
 
-# Tab 7: Help
+# Tab 5: Help
 
 Help text for all the functionality.
 
-# Tab 8: About
+# Tab 6: About
 
 Image and link to USAID plus a disclaimer.
