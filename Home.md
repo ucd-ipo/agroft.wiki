@@ -307,14 +307,89 @@ shapiro.test(residuals(fit))
 library('car')
 leveneTest(Y ~ X, data = my.data)
 leveneTest(Y ~ Z, data = my.data)
-my.data$squared.preds <- predict(model)^2
-tukey.one.df.model <- lm(formula = Y ~ X + Z + X:Z + squared.preds,
+my.data$YP.SQ <- predict(model)^2
+tukey.one.df.model <- lm(formula = Y ~ X + Z + X:Z + YP.SQ,
                          data = my.data)
 summary(tukey.one.df.model)
 library('HH')
 intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
 intxplot(Y ~ Z, groups = X, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+```
+
+### RCBD1
+
+A one-way ANOVA is fit to the RCBD data and three assumptions tests are run
+(Shapiro-Wilk, Levene, Tukey). The ANOVA table is shown for the fit and three
+plots are produced: fitted vs residuals, Q-Q, box plot showing the effect of
+the levels on the dependent variables.
+
+```r
+fit <- aov(formula = Y ~ X + BLK, data = my.data)
+summary(fit)
+plot(fit, which = c(1, 2))
+boxplot(Y ~ X, data = my.data, main = "Effect of X on Y",
+        xlab = "X", ylab = "Y")
+shapiro.test(residuals(fit))
+library('car')
+leveneTest(Y ~ X, data = my.data)
+my.data$YP.SQ <- predict(fit)^2
+tukey.one.dof.mod <- lm(formula = Y ~ X + BLK + YP.SQ, data = my.data)
+summary(tukey.one.dof.mod)
+```
+
+### RCBD2
+
+A three-way ANOVA is fit to the RCBD data and three assumptions tests are run
+(Shapiro-Wilk, Levene, Tukey). The ANOVA table is shown for the fit and six
+plots are produced: fitted vs residuals, Q-Q, box plots showing the effect of
+the levels on the dependent variables, and two interaction plots.
+
+```r
+fit <- aov(formula = Y ~ BLK + X + Z + X:Z, data = my.data)
+summary(fit)
+boxplot(Y ~ X, data = my.data, main = "Effect of X on Y",
+        xlab = "X", ylab = "Y")
+boxplot(Y ~ Z, data = my.data, main = "Effect of Z on Y",
+        xlab = "Z", ylab = "Y")
+plot(fit, which = c(1, 2))
+shapiro.test(residuals(fit))
+library('car')
+leveneTest(Y ~ X, data = my.data)
+leveneTest(Y ~ Z, data = my.data)
+my.data$YP.SQ <- predict(model)^2
+tukey.one.df.model <- lm(formula = Y ~ BLK + X + Z + X:Z + YP.SQ,
+                         data = my.data)
+summary(tukey.one.df.model)
+library('HH')
+intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+intxplot(Y ~ Z, groups = X, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+```
+
+### SPCRD2
+
+The Split Plot CRD analyses will run a two-way ANOVA, show the ANOVA table,
+show the results of three assumptions tests (Shapiro-Wilk, Levene, Tukey) and
+plots the residauls vs fitted, Q-Q, and two interaction plots.
+
+```r
+fit <- aov(formula = A + B + A:B + Error(A:R), data = my.data)
+summary(fit)
+fit.no.error <- aov(formula = A + B + A:B, data = my.data)
+plot(fit.no.error, which = c(1, 2))
+library('car')
+leveneTest(Y ~ A, data = my.data)
+leveneTest(Y ~ B, data = my.data)
+my.data$YP.SQ <- predict(fit.no.error)^2
+tukey.one.df.fit <- lm(formula = A + B + A:B + YP.SQ, data = my.data)
+summary(tukey.one.df.fit)
+library('HH')
+intxplot(Y ~ A, groups = B, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+intxplot(Y ~ B, groups = A, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
 ```
 
