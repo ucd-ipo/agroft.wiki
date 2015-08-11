@@ -508,12 +508,10 @@ merged.table <- merge(summary.stats, lsd.results$groups,
                       by.x = X, by.y = trt)
 library('ggplot2')
 ggplot(merged.table, aes(x = X, y = means)) +
-  geom_bar(stat = "identity", fill = "gray50", colour = "black", width = 0.7) +
-  geom_errorbar(aes(ymax = means + se, ymin = means - se), width = 0.0,
-                size = 0.5, color = "black") +
-  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5), size = 6) +
-  labs(x = "X", y = "Y") +
-  )
+  geom_bar(stat = "identity") +
+  geom_errorbar(aes(ymax = means + se, ymin = means - se)) +
+  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5)) +
+  labs(x = "X", y = "Y")
 ```
 
 and from one with two variables:
@@ -528,13 +526,11 @@ summary.stats$trt <- apply(summary.stats[ , c("X", "Z")], 1, paste,
                            collapse = ":")
 merged.table <- merge(summary.stats, lsd.results$groups, by = 'trt')
 library('ggplot2')
-ggplot(merged.table, aes(x = trt, y = means, ymax = 1.5)) +
-  geom_bar(stat = "identity", fill = "gray50", colour = "black", width = 0.7) +
-  geom_errorbar(aes(ymax = means + se, ymin = means - se), width = 0.0,
-                size = 0.5, color = "black") +
-  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5), size = 6) +
-  labs(x = "X:Z", y = "Y") +
-  )
+ggplot(merged.table, aes(x = trt, y = means)) +
+  geom_bar(stat = "identity") +
+  geom_errorbar(aes(ymax = means + se, ymin = means - se)) +
+  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5)) +
+  labs(x = "X:Z", y = "Y")
 ```
 
 **NOTE : This ggplot code should be switched out for some "simpler" basic R
