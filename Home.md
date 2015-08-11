@@ -5,10 +5,10 @@ The main headings are tabs on the top bar.
 This tab has a file loader button and a button for selecting sample data.
 
 - Load any properly formatted csv file or load one of four datasets from
-  agricolae
-- Display the data as a segmented table
+  agricolae.
+- Display the data as a segmented table.
 - Only continuous variables and factors are supported.
-- Show the code used to load the data
+- Show the code used to load the data.
 
 ## Types of Data
 
