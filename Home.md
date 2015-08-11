@@ -265,6 +265,59 @@ plot(fit, c(1, 2))
 plot(formula = Y ~ X, data = my.data)
 abline(model)
 ```
+
+### CRD1
+
+The CRD analyses will run a one-way ANOVA, show the ANOVA table, show the
+results of two assumptions tests (Shapiro-Wilk, Levene) and plots a box plot
+showing the effect of the levels of the independent variable on the dependent
+variable.
+
+The code produced follows this form:
+
+``r
+fit <- aov(formula = Y ~ X, data = my.data)
+summary(fit)
+boxplot(Y ~ X, data = my.data, main = "Effect of X on Y",
+        xlab = "X", ylab = "Y")
+plot(fit, which = c(1, 2))
+shapiro.test(residuals(fit))
+library('car')
+leveneTest(Y ~ X, data = my.data)
+```
+
+### CRD2
+
+The CRD analyses will run a two-way ANOVA, show the ANOVA table, show the
+results of three assumptions tests (Shapiro-Wilk, Levene, Tukey) and plots a
+box plot showing the effect of the levels of the independent variables on the
+dependent variable along with interaction plots.
+
+The code produced follows this form:
+
+```r
+fit <- aov(formula = Y ~ X + Z + X:Z, data = my.data)
+summary(fit)
+boxplot(Y ~ X, data = my.data, main = "Effect of X on Y",
+        xlab = "X", ylab = "Y")
+boxplot(Y ~ Z, data = my.data, main = "Effect of Z on Y",
+        xlab = "Z", ylab = "Y")
+plot(fit, which = c(1, 2))
+shapiro.test(residuals(fit))
+library('car')
+leveneTest(Y ~ X, data = my.data)
+leveneTest(Y ~ Z, data = my.data)
+my.data$squared.preds <- predict(model)^2
+tukey.one.df.model <- lm(formula = Y ~ X + Z + X:Z + squared.preds,
+                         data = my.data)
+summary(tukey.one.df.model)
+library('HH')
+intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+intxplot(Y ~ Z, groups = X, data = my.data, se = TRUE,
+         ylim = range(my.data$Y), offset.scale = 500)
+```
+
 # Tab 3: Post Hoc Analysis
 
 This will have a button to run post hoc analyses.
