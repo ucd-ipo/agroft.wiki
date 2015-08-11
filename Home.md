@@ -496,7 +496,49 @@ This would mean that th euser selects either specific variables to run LSD on
 or pairs of variables.**
 
 For any LSD results a bar graph should be created showing the results
-graphically.
+graphically. The code for a bar graph from a single variable LSD results looks
+like:
+
+```r
+library('agricolae')
+lsd.results <- LSD.Test(fit, X)
+library('Rmisc')
+summary.stats <- summarySE(data = my.data, Y, groupvars = X)
+merged.table <- merge(summary.stats, lsd.results$groups,
+                      by.x = X, by.y = trt)
+library('ggplot2')
+ggplot(merged.table, aes(x = X, y = means)) +
+  geom_bar(stat = "identity", fill = "gray50", colour = "black", width = 0.7) +
+  geom_errorbar(aes(ymax = means + se, ymin = means - se), width = 0.0,
+                size = 0.5, color = "black") +
+  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5), size = 6) +
+  labs(x = "X", y = "Y") +
+  )
+```
+
+and from one with two variables:
+
+```r
+library('agricolae')
+lsd.results <- LSD.test(model, c('X', 'Z'), console = TRUE)
+library('Rmisc')
+summary.stats <- summarySE(data = my.data, "Y",
+                           groupvars = c("X", "Z"))
+summary.stats$trt <- apply(summary.stats[ , c("X", "Z")], 1, paste,
+                           collapse = ":")
+merged.table <- merge(summary.stats, lsd.results$groups, by = 'trt')
+library('ggplot2')
+ggplot(merged.table, aes(x = trt, y = means, ymax = 1.5)) +
+  geom_bar(stat = "identity", fill = "gray50", colour = "black", width = 0.7) +
+  geom_errorbar(aes(ymax = means + se, ymin = means - se), width = 0.0,
+                size = 0.5, color = "black") +
+  geom_text(aes(label = M, y = means + se / 1.8, vjust = -2.5), size = 6) +
+  labs(x = "X:Z", y = "Y") +
+  )
+```
+
+**NOTE : This ggplot code should be switched out for some "simpler" basic R
+code if it will be shown to the user.**
 
 # Tab 4: Downloads
 
