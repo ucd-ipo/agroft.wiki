@@ -291,7 +291,7 @@ leveneTest(Y ~ X, data = my.data)
 ### CRD2
 
 The CRD analyses will run a two-way ANOVA, show the ANOVA table, show the
-results of three assumptions tests (Shapiro-Wilk, Levene, Tukey) and plots a
+results of three assumptions tests (Shapiro-Wilk, Levene) and plots a
 box plot showing the effect of the levels of the independent variables on the
 dependent variable along with interaction plots.
 
