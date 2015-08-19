@@ -310,9 +310,6 @@ library('car')
 leveneTest(Y ~ X, data = my.data)
 leveneTest(Y ~ Z, data = my.data)
 my.data$YP.SQ <- predict(fit)^2
-tukey.one.df.fit <- lm(formula = Y ~ X + Z + X:Z + YP.SQ,
-                         data = my.data)
-summary(tukey.one.df.fit)
 library('HH')
 intxplot(Y ~ X, groups = Z, data = my.data, se = TRUE,
          ylim = range(my.data$Y), offset.scale = 500)
