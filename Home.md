@@ -467,12 +467,7 @@ else if CRD2 or RCBD2
       do not make LSD car chart
 else if SPCRD2 or SPRCBD2
   if interaction is significant
-    if mainplot is significant
-      LSD of main plot
-    else if subplot is significant
-      LSD of subplot
-    else
-      do not do LSD
+    do LSD test on the combinations of all levels of the 2 factors (i.e. simple effects)
   else interaction is not significant
     for level in main plot
       if subplot treatment is significant
