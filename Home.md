@@ -450,7 +450,7 @@ else if CRD1 or RCBD1
     make LSD bar chart
   else
     do not run LSD test
-    do not make LSD car chart
+    do not make LSD car chart (is this supposed to read: bar chart? or is it simply the output of lsd test?)
 else if CRD2 or RCBD2
   if interaction is significant
     if all independent variables are significant
