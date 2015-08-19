@@ -453,7 +453,7 @@ else if CRD1 or RCBD1
     do not make LSD car chart (is this supposed to read: bar chart? or is it simply the output of lsd test?)
 else if CRD2 or RCBD2
   if interaction is significant
-    run single LSD test with both variables combined (e.g., if it's a 3 x 3 factorial, then there will be 9 comparisons)
+    run single LSD test with both variables combined (e.g., if it's a 3 x 3 factorial, then there will be 9 comparisons) [**This may actually be incorrect. I will add to issues]
     make LSD car chart for the combined variables
   else interaction is not significant
     if both independent variables are significant
