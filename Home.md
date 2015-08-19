@@ -453,17 +453,17 @@ else if CRD1 or RCBD1
     do not make LSD car chart (is this supposed to read: bar chart? or is it simply the output of lsd test?)
 else if CRD2 or RCBD2
   if interaction is significant
-    if all independent variables are significant
-      run single LSD test with both variables
-      make single LSD bar chart
-    else one independent variable is significant
-      run LSD test on the single significant variable
-      make single LSD bar chart
-    else
+    run single LSD test with both variables combined (e.g., if it's a 3 x 3 factorial, then there will be 9 comparisons)
+  else interaction is not significant
+    if both independent variables are significant
+        run LSD test on each significant variables
+        make LSD bar chart for each significant variable
+    or if one independent variables are significant
+        run LSD test on the significant variable
+        make LSD bar chart for the significant variable
+    else no independent variables are significant
       do not run LSD test
       do not make LSD car chart
-  else interaction is not significant
-      TODO : What happens here?
 else if SPCRD2 or SPRCBD2
   if interaction is significant
     if mainplot is significant
