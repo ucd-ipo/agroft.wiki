@@ -533,6 +533,6 @@ code if it will be shown to the user.**
 
 A button to download a pdf report that includes R code and graphs.
 
-# Tab 6: About
+# Tab 5: About
 
 Image and link to USAID plus a disclaimer.
