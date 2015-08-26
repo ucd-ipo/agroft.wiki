@@ -148,14 +148,14 @@ Y ~ X + Z + X:Z + BLK
 
 ### SPCRD2
 
-There are three drop downs for variable selection: main plot treatment (A), sub
-plot treatment (B), and replication (R). Each of these variables will be
+There are three drop downs for variable selection: main plot treatment (X), sub
+plot treatment (Z), and replication (R). Each of these variables will be
 coerced into factors.
 
 This will create a base formula like:
 
 ```r
-Y ~ A + B + A:B + Error(A:R)
+Y ~ X + Z + X:Z + Error(X:R)
 ```
 
 ### SPRCBD2
@@ -450,10 +450,13 @@ else if CRD1 or RCBD1
     make LSD bar chart
   else
     do not run LSD test
-    do not make LSD car chart (is this supposed to read: bar chart? or is it simply the output of lsd test?)
+    do not make LSD car chart (is this supposed to read: bar chart? or is it
+    simply the output of lsd test?)
 else if CRD2 or RCBD2
   if interaction is significant
-    run single LSD test with both variables combined (e.g., if it's a 3 x 3 factorial, then there will be 9 comparisons) [**This may actually be incorrect. I will add to issues]
+    run single LSD test with both variables combined (e.g., if it's a 3 x 3
+    factorial, then there will be 9 comparisons) [**This may actually be
+    incorrect. I will add to issues]
     make LSD car chart for the combined variables
   else interaction is not significant
     if both independent variables are significant
@@ -468,7 +471,7 @@ else if CRD2 or RCBD2
 else if SPCRD2 or SPRCBD2
   if interaction is significant
     for each level of main plot
-       do LSD test on subplot treatment 
+       do LSD test on subplot treatment
     for each level of subplot
        do LSD test on main plot treatment
   else interaction is not significant
@@ -484,10 +487,6 @@ else if SPCRD2 or SPRCBD2
 else if RCBDM1 or RCBDM2
   TODO : TBD
 ```
-
-**NOTE : We could force the user to make these decisions instead of the app.
-This would mean that th euser selects either specific variables to run LSD on
-or pairs of variables.**
 
 For any LSD results a bar graph should be created showing the results
 graphically. The code for a bar graph from a single variable LSD results looks
@@ -532,13 +531,7 @@ code if it will be shown to the user.**
 
 # Tab 4: Downloads
 
-1. A button to download a pdf report that includes R code and graphs.
-2. A button to download an R script that will execute the analyses created by
-   the GUI.
-
-# Tab 5: Help
-
-Help text for all the functionality.
+A button to download a pdf report that includes R code and graphs.
 
 # Tab 6: About
 
